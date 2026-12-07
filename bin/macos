@@ -65,4 +65,6 @@ localsend
 
 brew install icdiff # also Gittyup and gitfiend
 
-SSHFS - use samba share !! 
+# speach to text
+https://github.com/cjpais/handy
+https://github.com/altic-dev/FluidVoice
