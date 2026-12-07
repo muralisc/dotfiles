@@ -640,6 +640,14 @@ https://github.com/navidrome/navidrome
 # Navidrome
 # - rudimentary search !!
 #
+# iOS clients
+# Amperfy
+# - better for creating playlists: allows duplicate songs
+# - remembers previously played songs, so you can go back
+# Aura
+# - no duplicates in playlists
+# - doesn't remember previous songs (can't go back)
+#
 # vimium for linux
 https://github.com/AlfredoSequeida/hints
 # monitor network for threats 
