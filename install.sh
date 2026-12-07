@@ -60,8 +60,8 @@ extra_install() {
 }
 
 clone_if_required
-git_setup
+# git_setup
 get_zsh_plugins
-symlink_files
-vim_setup
-extra_install
+# symlink_files
+# vim_setup
+# extra_install
