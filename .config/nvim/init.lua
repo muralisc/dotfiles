@@ -188,18 +188,6 @@ require("lazy").setup({
   --    Used for displaying lsp diagnostics
   "folke/trouble.nvim",
 
-  {
-    "wincent/vim-clipper",
-    config = function()
-      --
-      -- For wincent/vim-clipper
-      --
-
-      vim.g.ClipperPort = 8377
-    end,
-    cond = function() return vim.uv.os_uname().sysname == "Darwin" end,
-  },
-
   -- vim-commentary
   --    map: gcc
   "tpope/vim-commentary",
@@ -274,6 +262,17 @@ vim.opt.wrap = false
 vim.opt.colorcolumn = "80,132"
 
 vim.opt.clipboard = "unnamedplus"
+-- Over SSH, yank to the local clipboard via OSC 52 (through tmux set-clipboard).
+-- Paste from nvim's own register: OSC 52 reads are often unsupported and make `p` hang.
+if vim.env.SSH_TTY or vim.env.SSH_CONNECTION then
+  local osc52 = require("vim.ui.clipboard.osc52")
+  local function paste() return { vim.fn.split(vim.fn.getreg(""), "\n"), vim.fn.getregtype("") } end
+  vim.g.clipboard = {
+    name = "OSC 52",
+    copy = { ["+"] = osc52.copy("+"), ["*"] = osc52.copy("*") },
+    paste = { ["+"] = paste, ["*"] = paste },
+  }
+end
 
 --
 -- Search settings

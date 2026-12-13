@@ -68,7 +68,6 @@ if filereadable(expand("~/.vim/autoload/plug.vim"))
   "         :vs term://zsh 
   "         ESC -> <c-\><c-n>
   Plug 'akinsho/toggleterm.nvim'
-  "Plug 'wincent/vim-clipper'
   " vim-commentary map: gcc
   Plug 'tpope/vim-commentary'
   Plug 'derekwyatt/vim-fswitch'
@@ -486,9 +485,6 @@ end
 let g:UltiSnipsExpandTrigger="<tab>"
 let g:UltiSnipsListSnippets="<c-tab>"
 
-" --- For wincent/vim-clipper
-
-let g:ClipperPort=5556
 let g:fzf_preview_window = ['right:50%', 'ctrl-/']
 
 " --- For powerman/vim-plugin-viewdoc

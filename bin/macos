@@ -11,7 +11,9 @@ mos
 Chrome - posture minder
 
 # Remote clipboard
-clipper # https://github.com/wincent/clipper 
+# clipper https://github.com/wincent/clipper 
+osc # clipper is now replaced natively by OSC, supported by tmux, kitty, claude etc
+
 
 # Copy history
 hluk/CopyQ
