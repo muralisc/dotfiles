@@ -57,7 +57,7 @@ After editing `init.lua`, changes take effect on next nvim start or `:source %`.
 - **Pane navigation**: `M-h/j/k/l` (vim-tmux-navigator aware)
 - **Window switch**: `M-1..9`
 - **Splits**: `C-a \` (vertical), `C-a -` (horizontal), both open in current path
-- **Copy mode**: vi keys; `v` to select, `y` to yank → pipes to clipper (port 8377)
+- **Copy mode**: vi keys; `v` to select, `y`/`Enter`/mouse-drag to yank → system clipboard via OSC 52 (`set-clipboard on`)
 - **Extended keys**: enabled (`extended-keys on`) for Claude Code compatibility
 - **Passthrough**: enabled for yazi image rendering
 
