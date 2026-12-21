@@ -556,7 +556,7 @@ git clone https://github.com/zsh-users/zsh-autosuggestions
 npm install -g vmd
 y -S --noconfirm zoxide # alternatives (see below): 
 # <tool>(stars) 
-# whjvenyl/fasd (archived) (adv: fasd offers word completion!!!)
+# clvv/fasd (archived) (adv: fasd offers word completion!!!)
 # wting/autojump(15.8k), 
 # ajeetdsouza/zoxide(13.3k) -> 40k now
 # rupa/z(15.9k)
@@ -638,15 +638,19 @@ https://github.com/sentriz/gonic
 # - no web ui
 https://github.com/navidrome/navidrome
 # Navidrome
-# - rudimentary search !!
+# - With LLM: Very good smart playlists
+# - Manually: rudimentary search
 #
 # iOS clients
-# Amperfy
-# - better for creating playlists: allows duplicate songs
-# - remembers previously played songs, so you can go back
-# Aura
-# - no duplicates in playlists
-# - doesn't remember previous songs (can't go back)
+#       Amperfy
+#       - better for creating playlists: allows duplicate songs
+#       - remembers previously played songs, so you can go back
+#       Aura
+#       - no duplicates in playlists
+#       - doesn't remember previous songs (can't go back)
+#
+# Android Client
+#       Tempus
 #
 # vimium for linux
 https://github.com/AlfredoSequeida/hints
