@@ -606,6 +606,3 @@ end
 -- try indent backline
 -- split to work lua
 
-vim.keymap.set("n", "<leader>-", ":r !~/src/dotfiles/bin/obsidian_log_stop_time stop<CR>", { noremap = true })
-vim.keymap.set("n", "<leader>=", ":r !~/src/dotfiles/bin/obsidian_log_start_time<CR>", { noremap = true })
-vim.keymap.set("n", "<leader>0", ":r !~/src/dotfiles/bin/obsidian_log_stop_time reset<CR>", { noremap = true })
