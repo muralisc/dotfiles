@@ -15,16 +15,13 @@
 0      9       *   *   *     crontab -l > ~/src/dotfiles/crontab
 
 # 2.Create Ledger graphs
-10     19      *   *   *     bash ~/src/private/bin/ledger_crontab.sh
+# Moved to nuc-eth 2026-12-21 (mattermost-digests/bin/run-ledger-digest.sh): 10     19      *   *   *     bash ~/src/private/bin/ledger_crontab.sh
 
-# 3.Create obsidian heatmap and sent mail
-27     02      *   *   *     bash ~/src/markdown-cal-heatmap/take-screenshot.sh
-29     02      *   *   *     bash ~/src/private/bin/sent-cal-heatmap-mail.sh
 
 # 4. Sent ledger emails
-00     20      *   *   *     bash ~/src/private/bin/sent-ledger-cli-mail.sh
-00     20      *   *   *     bash ~/src/private/bin/sent-ledger-cli-mail-virtual.sh
-10     20      *   *   *     bash ~/src/private/bin/sent-ledger-cli-mail-last-month.sh
+# Retired 2026-12-21, now posted to Mattermost from nuc-eth: 00     20      *   *   *     bash ~/src/private/bin/sent-ledger-cli-mail.sh
+# Retired 2026-12-21, now posted to Mattermost from nuc-eth: 00     20      *   *   *     bash ~/src/private/bin/sent-ledger-cli-mail-virtual.sh
+# Retired 2026-12-21, now posted to Mattermost from nuc-eth: 10     20      *   *   *     bash ~/src/private/bin/sent-ledger-cli-mail-last-month.sh
 
 # 5. Sent Time till emails
 20     20      *   *   1,4   python ~/src/private/bin/sent-timetill-mail.py
