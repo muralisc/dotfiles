@@ -1,0 +1,16 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Default model. Format is <provider>/<model id>; OpenRouter's own model ids
+  // already contain a slash, hence the three parts.
+  "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+  // The API key comes from $OPENROUTER_API_KEY, never from this file.
+  "provider": {
+    "openrouter": {
+      // Shortlist: only these OpenRouter models show up in /models.
+      "whitelist": [
+        "deepseek/deepseek-v4.1-flash-1214",
+        "qwen/qwen4-35b-a3b"
+      ]
+    }
+  }
+}
