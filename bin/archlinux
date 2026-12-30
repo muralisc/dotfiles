@@ -1,5 +1,21 @@
 #!/bin/bash
 # Commands to get an arch linux up and running.
+#
+# POTENTIAL IMPROVEMENT (planned 2026-12-30, not started):
+# Convert this file to `archlinux.md` in the repo root. It is really a document,
+# not a script, and running it by accident as root could wipe /dev/sda.
+#   - One file, followed top to bottom on a new machine:
+#       Part 1: Base install (disk, encryption, bootloader, users, ...)
+#       Part 2: Apps, one heading per need (Audio, Disk usage, Fonts, ...)
+#   - Install commands go in code blocks, commentary stays next to each app,
+#     including what was rejected and why.
+#   Phase 1: convert, keep all commands and commentary, group scattered items
+#            (disk tools, fonts, screen recorders); remove bin/archlinux; add
+#            archlinux.md to the skip list in install.sh (else symlinked to $HOME)
+#   Phase 2: prune likely dead items (netctl, bumblebee, urxvt, synaptics) and
+#            compare with what is installed on rivendell
+#   Phase 3: maybe the same for bin/macos and bin/android, as their own files
+# Decided against: separate package lists + a diff script (every app in two places)
 
 ## Backup
 # Take backup from settings in stash docker
