@@ -4,13 +4,10 @@
   // already contain a slash, hence the three parts.
   "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
   // The API key comes from $OPENROUTER_API_KEY, never from this file.
-  "provider": {
-    "openrouter": {
-      // Shortlist: only these OpenRouter models show up in /models.
-      "whitelist": [
-        "deepseek/deepseek-v4.1-flash-1214",
-        "qwen/qwen4-35b-a3b"
-      ]
-    }
-  }
+  //
+  // NOTE: provider.<id>.whitelist/blacklist is V1 syntax and is silently
+  // dropped by OpenCode V2. Use the native Favorites feature instead:
+  // in /models press Ctrl+F on a model to toggle it between the Favorites
+  // section and the full provider list. Favorites are stored in
+  // ~/.local/state/opencode/model.json.
 }

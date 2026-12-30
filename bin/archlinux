@@ -668,3 +668,7 @@ ufw
 
 # torrent search
 https://github.com/baairon/torlink
+
+# MODELS: openrouter/deepseek/deepseek-v4.1-flash-1214 (favorite + default)
+# MODELS: openrouter/qwen/qwen4-35b-a3b (favorite)
+# MODELS: OpenCode V2 /models -> Ctrl+F toggles favorites (~/.local/state/opencode/model.json)
