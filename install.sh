@@ -46,6 +46,7 @@ symlink_files() {
   allfiles=$(find $DOTFILES_PATH -type f -not \( \
                             -ipath '*.git/*' -o  \
                             -name README.md -o   \
+                            -name archlinux.md -o \
                             -name crontab   -o   \
                             -name install.sh \) )
   for file in $allfiles; do
