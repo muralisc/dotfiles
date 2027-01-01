@@ -342,7 +342,7 @@ INSTALL BASIC STUFF TMUX VIM ZSH etc
 
 ```bash
 sudo pacman --noconfirm -S \
-  fakeroot git jshon wget make pkg-config \
+  fakeroot git jshon wget make pkgconf \
   autoconf automake patch expac zsh tmux   \
   python gvim neovim gnu-free-fonts binutils
 ```
@@ -466,9 +466,9 @@ yay -S --noconfirm ttf-dejavu
 # Fira Mono from firefox
 yay -S ttf-fira-mono ttf-crimson-pro ttf-fira-code
 # Lot of fonts patched with some icons(4GB), or clone github and just install "FiraCode Nerd Font"
-y -S ttf-firacode-nerd nerd-fonts-fira-mono
+y -S ttf-firacode-nerd otf-firamono-nerd
 # Some good icons in here:
-yay -S ttf-font-awesome
+yay -S woff2-font-awesome
 # To See font charmap
 yay -S font-manager
 ```
@@ -493,7 +493,7 @@ yay -S --noconfirm alsa-utils  # for alsamixer
 
 ```bash
 # bluetooth wifi
-yay -S --noconfirm bluez iw blueman-git bluez-utils-compat #  bluez-utils
+yay -S --noconfirm bluez iw blueman-git bluez-utils
 # use --experimental in bluetooth service
 
 # when things break down ( for external wifi dongle)
@@ -533,7 +533,7 @@ yay -S --noconfirm logkeys-git
 y -S onboard # on screen keyboard
 go install -tags portal,x11 github.com/unrud/remote-touchpad@latest
 xkeysnail
-yay -Ss autokey-gtk
+yay -S autokey-gtk
 # m17n Multilingualization
 ```
 
@@ -601,7 +601,7 @@ y -S nnn ncdu
 # ncdu as backup
 # nnn -T a  -> same purpose as `dua i`
 # in ranger -> `vdcv` to get size in folder and `os` to sort by size
-y -S dua # -- command line fize size analyse
+y -S dua-cli # -- command line fize size analyse
 rmlint # remove duplicate files
 ```
 
@@ -733,7 +733,7 @@ yay -S chafa # pistol-git
 
 ```bash
 # Install lang support
-yay -S --noconfirm nodejs go
+yay -S --noconfirm nodejs npm go
 # i have java ; but we need it anyway :(
 yay -S --noconfirm jre8-openjdk
 
@@ -750,9 +750,9 @@ yay -S --noconfirm tk
 sudo npm install -g ungit
 
 cargo install \
-    fd-find rip-grep git-delta difftastic
+    fd-find ripgrep git-delta difftastic
 # difftastic = diff-so-fancy > icdiff > git-delta > git diff
-y -S clang-format icdiff diff-so-fancy
+y -S clang icdiff diff-so-fancy # clang includes clang-format
 # get diff-so-fancy
 git clone https://github.com/so-fancy/diff-so-fancy ~/src/diff-so-fancy
 ```
@@ -810,7 +810,7 @@ mv $REPONAME .password-store
 # email clients
 yay -S neomutt
 # i need to send mail notifications  for my projects
-y -S msmptp
+y -S msmtp
 # accounting
 yay -S --noconfirm ledger
 ```
@@ -838,7 +838,7 @@ Chrome
 # install zathura for backup, use firefox for normal usage, it even shows comments
 yay -S --noconfirm zathura zathura-pdf-poppler zathura-ps # pdfunite is part of poppler and is used often by me
 yay -S --noconfirm anki
-yay -Ss obsidian noto-fonts-emoji-blob
+yay -S obsidian noto-fonts-emoji-blob
 yay -S libreoffice-fresh
 xournalpp
 # parse pdf table ; useful for getting tables from
@@ -851,7 +851,7 @@ https://github.com/tabulapdf/tabula
 # for the creative me
 yay -S --noconfirm inkscape gimp
 # view images , manipulate image metadata
-y -S sxiv feh qimgv exiftool
+y -S sxiv feh qimgv perl-image-exiftool
 art-rawconverter # port of rawtherapee with exifsupport
 rawtherapee # what is better here: good export settings
 darktable # can export CR3 with metadata, but no good export settings.
@@ -880,14 +880,14 @@ current:
 
 ```bash
 # movies tv songs, mp3 tag
-yay -S --noconfirm mpd mpc ncmpcpp mpv exfalso beets puddletag
+yay -S --noconfirm mpd mpc ncmpcpp mpv quodlibet beets puddletag # quodlibet includes exfalso
 systemctl --user start mpd
 # get mpv script
 curl -o ~/.config/mpv/scripts/delete_file.lua \
 https://raw.githubusercontent.com/zenyd/mpv-scripts/master/delete_file.lua
 # old stuff
 yay -S --noconfirm subliminal # subtitle stuff
-y -S mkvtoolnix # for use with gerbera, mux the srt(subtitle) so that it can be easily shown
+y -S mkvtoolnix-cli # for use with gerbera, mux the srt(subtitle) so that it can be easily shown
 ```
 
 ### Video editing
