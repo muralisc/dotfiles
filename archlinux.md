@@ -433,7 +433,7 @@ systemctl enable sddm.service
 ### Setup AWESOME WM
 
 ```bash
-yay -S vicious light-git rxvt-unicode urxvt-perls urxvt-resize-font-git urxvt-vtwheel --noconfirm
+yay -S vicious rxvt-unicode urxvt-perls urxvt-resize-font-git urxvt-vtwheel --noconfirm
 # i love conveniance: alt-tab, lock , menu
 pushd /tmp
   git clone https://github.com/Boruch-Baum/morc_menu/
@@ -442,7 +442,7 @@ pushd /tmp
   popd
 popd
 # Read  :  https://wiki.archlinux.org/index.php/xdg-menu#xdg_menu
-yay -S --noconfirm dmenu2 rofi-git i3lock archlinux-xdg-menu
+yay -S --noconfirm rofi-git i3lock archlinux-xdg-menu
 sudo systemctl reboot
 # check awesome working
 ```
@@ -498,9 +498,6 @@ yay -S --noconfirm alsa-utils  # for alsamixer
 # bluetooth wifi
 yay -S --noconfirm bluez iw blueman-git bluez-utils
 # use --experimental in bluetooth service
-
-# when things break down ( for external wifi dongle)
-yay -S --noconfirm mt7601u-git
 ```
 
 ## Graphics
@@ -509,7 +506,6 @@ yay -S --noconfirm mt7601u-git
 # i love more beauty ; graphics stuff
 yay -S --noconfirm bumblebee nvidia lib32-mesa-libgl lib32-nvidia-utils bbswitch
 y -S lib32-nvidia-utils nvidia lib32-nvidia-libgl steam
-yay -S radeon-profile
 ```
 
 ## Screen
@@ -567,7 +563,7 @@ yay -S dunst
 # i love beauty
 yay -S --noconfirm picom lxappearance
 # beautiful icon and mouse
-yay -S --noconfirm adwaita-x-dark-and-light-theme bibata-cursor-theme numix-icon-theme-git
+yay -S --noconfirm bibata-cursor-theme numix-icon-theme-git
 # for the tinkering me
 yay -S --noconfirm xorg-xprop xorg-xev xorg-xwininfo
 ```
@@ -893,7 +889,7 @@ y -S mkvtoolnix-cli # for use with gerbera, mux the srt(subtitle) so that it can
 ### Video editing
 
 ```bash
-yay -S --noconfirm kdenlive kdebase-runtime
+yay -S --noconfirm kdenlive
 # for icons use oxygen theme in kdenlive menu > settings > icon theme
 # CHECKOUT OLIVE video editor
 ```
@@ -903,7 +899,7 @@ yay -S --noconfirm kdenlive kdebase-runtime
 ```bash
 # screen recorder
 y -Syy simplescreenrecorder
-y -S obs-studio nginx-rtmp-sergey-git
+y -S obs-studio
 # Connect camera to linux as web cam
 # https://www.crackedthecode.co/how-to-use-your-dslr-as-a-webcam-in-linux/
 # show keys pressed screen record
