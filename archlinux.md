@@ -451,3 +451,221 @@ prevent suspend when lid is closed
 ```bash
 sudo sed -i 's/#HandleLidSwitch=.*/HandleLidSwitch=ignore/' /etc/systemd/logind.conf
 ```
+
+# Part 2: Apps
+
+## Fonts
+
+Good font is very important
+
+```bash
+yay -S --noconfirm ttf-ubuntu-font-family
+# needed for bold
+yay -S --noconfirm ttf-dejavu
+# Another font of choice
+# Fira Mono from firefox
+yay -S ttf-fira-mono ttf-crimson-pro ttf-fira-code
+# Lot of fonts patched with some icons(4GB), or clone github and just install "FiraCode Nerd Font"
+y -S ttf-firacode-nerd nerd-fonts-fira-mono
+# Some good icons in here:
+yay -S ttf-font-awesome
+# To See font charmap
+yay -S font-manager
+```
+
+## Audio
+
+just get the audio working !!!
+
+pipewire replaces pulseaudio: pipewire-pulse gives the pulse-compat socket,
+pipewire-alsa gives ALSA-app compat, pipewire-jack gives jack-app compat,
+wireplumber is the session manager. Do NOT also install pulseaudio/pulseaudio-alsa -
+running real pulseaudio alongside pipewire makes them fight over the ALSA device
+(broke chrome/youtube playback on rivendell-laptop, 2026-07)
+
+```bash
+yay -S --noconfirm pavucontrol pipewire pipewire-alsa pipewire-pulse pipewire-jack wireplumber
+yay -S --noconfirm pa-applet-git # for onscreen vol control ; talks fine to pipewire-pulse's pulse-compat socket
+yay -S --noconfirm alsa-utils  # for alsamixer
+```
+
+## Bluetooth and wifi
+
+```bash
+# bluetooth wifi
+yay -S --noconfirm bluez iw blueman-git bluez-utils-compat #  bluez-utils
+# use --experimental in bluetooth service
+
+# when things break down ( for external wifi dongle)
+yay -S --noconfirm mt7601u-git
+```
+
+## Graphics
+
+```bash
+# i love more beauty ; graphics stuff
+yay -S --noconfirm bumblebee nvidia lib32-mesa-libgl lib32-nvidia-utils bbswitch
+y -S lib32-nvidia-utils nvidia lib32-nvidia-libgl steam
+yay -S radeon-profile
+```
+
+## Screen
+
+```bash
+y -S redshift
+# accessibility when i am sitting faar away
+yay -S --noconfirm xzoom
+y -S xzoom rxvt-unicode-truecolor
+```
+
+## Keyboard, mouse and touchpad
+
+```bash
+# i dont like mouse
+# keynav is deprecated, warpd is better
+yay -S --noconfirm warpd-git keynav-git
+# vimium for linux
+https://github.com/AlfredoSequeida/hints
+# but for gaming mouse is needed, add solar for connecting logitech unifying mouse
+yay -S --noconfirm solaar
+# i like to type better; keylogger ;)
+yay -S --noconfirm logkeys-git
+y -S onboard # on screen keyboard
+go install -tags portal,x11 github.com/unrud/remote-touchpad@latest
+xkeysnail
+yay -Ss autokey-gtk
+# m17n Multilingualization
+```
+
+### Enable touch pad clicks
+
+- 1 left clicnk
+- 2 middle click
+- 3 right click
+
+From terminal
+
+```text
+Option "TapButton2" "3"
+Option "TapButton3" "2"
+```
+
+Permanantly, in `/usr/share/X11/xorg.conf.d/*synaptics.conf`
+
+```text
+Option "TapButton2" "3"
+Option "TapButton3" "2"
+```
+
+## Desktop
+
+```bash
+yay -S dunst
+# i love beauty
+yay -S --noconfirm picom lxappearance
+# beautiful icon and mouse
+yay -S --noconfirm adwaita-x-dark-and-light-theme bibata-cursor-theme numix-icon-theme-git
+# for the tinkering me
+yay -S --noconfirm xorg-xprop xorg-xev xorg-xwininfo
+```
+
+### Awesome menu
+
+use xdg_menu for archmenu.lua for awesoem wm
+
+```bash
+# https://wiki.archlinux.org/index.php/Xdg-menu#Awesome
+xdg_menu --format awesome --root-menu /etc/xdg/menus/arch-applications.menu >~/.config/awesome/archmenu.lua
+```
+
+### OPENBOX
+
+```bash
+y -S archlinux-xdg-menu
+y -S xdg-utils-mimeo
+y -S tint2
+y -S dockbarx
+```
+
+## Disks and USB
+
+### Disk usage
+
+DISK DATA ANALYSERS - nnn, ncdu(backup)
+
+- du-dust is not reccursive
+- dua-cli do not have spwan shell at current dir
+
+```bash
+y -S nnn ncdu
+# ncdu as backup
+# nnn -T a  -> same purpose as `dua i`
+# in ranger -> `vdcv` to get size in folder and `os` to sort by size
+y -S dua # -- command line fize size analyse
+rmlint # remove duplicate files
+```
+
+### Disk health
+
+```bash
+# smartmontools
+sudo smartctl -a /dev/sda  # disk tools
+```
+
+### USB, phone and boot
+
+```bash
+# usb device automount using ( devmon )
+yay -S --noconfirm udiskie
+# when friends who use windows comes over, exfat for (linux macos)usb with files > 4GB
+yay -S --noconfirm ntfs-3g exfat-utils
+# MOBILE
+yay -S --noconfirm jmtpfs
+# Edit the UEFI menu
+yay -S --noconfirm efibootmgr
+```
+
+## Monitoring
+
+```bash
+# System Metrics monitors
+yay -S --noconfirm htop glances vnstat
+yay -S netdata
+# monitor network for threats 
+nethogs
+bandwhich
+# get system configuration
+yay -S inxi
+yay -S lnav
+# web interface for system health
+docker run -d --restart="always" -p 61208-61209:61208-61209 -e TZ="${TZ}" -e GLANCES_OPT="-w" -v /var/run/docker.sock:/var/run/docker.sock:ro -v /run/user/1000/podman/podman.sock:/run/user/1000/podman/podman.sock:ro --pid host nicolargo/glances:latest-full
+```
+
+## Cron and time sync
+
+```bash
+# for crontabs
+yay -S --noconfirm cronie
+sudo systemctl enable cronie
+# setup ntp to sync time
+yay -S ntp
+sudo systemctl enable ntpd
+sudo systemctl start ntpd
+```
+
+## Network and file sharing
+
+```bash
+# Use ufw for main desktop as it cannot connect to 5G!
+ufw
+
+# enable syncthing
+yay -S --noconfirm syncthing syncthing-gtk
+# remote tools ( use tigervnc/barrier instead of KVM switch for keyboard and mouse sharing )
+yay -S --noconfirm tigervnc
+
+# use smb instead of sshfs
+yay -S --noconfirm samba
+systemctl enable smb.service
+systemctl start smb.service
+```
