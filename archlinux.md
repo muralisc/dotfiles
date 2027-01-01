@@ -290,7 +290,6 @@ useradd -m -G wheel -s /bin/bash murali
 # Add user to group `users`
 gpasswd -a murali users
 passwd murali
-ln -s /usr/share/zoneinfo/Reginon/City /etc/localtime
 hwclock --systohc
 # to make pacman and yay work behind proxy
 sudo sh -c 'echo Defaults env_keep += \"http_proxy https_proxy ftp_proxy\" >> /etc/sudoers'
@@ -442,8 +441,6 @@ pushd /tmp
   sudo make install
   popd
 popd
-# install morc_menu from github
-git clone https://github.com/Boruch-Baum/morc_menu /tmp/morc_menu
 # Read  :  https://wiki.archlinux.org/index.php/xdg-menu#xdg_menu
 yay -S --noconfirm dmenu2 rofi-git i3lock archlinux-xdg-menu
 sudo systemctl reboot
@@ -521,7 +518,7 @@ yay -S radeon-profile
 y -S redshift
 # accessibility when i am sitting faar away
 yay -S --noconfirm xzoom
-y -S xzoom rxvt-unicode-truecolor
+y -S rxvt-unicode-truecolor
 ```
 
 ## Keyboard, mouse and touchpad
@@ -587,7 +584,6 @@ xdg_menu --format awesome --root-menu /etc/xdg/menus/arch-applications.menu >~/.
 ### OPENBOX
 
 ```bash
-y -S archlinux-xdg-menu
 y -S xdg-utils-mimeo
 y -S tint2
 y -S dockbarx
@@ -759,8 +755,6 @@ cargo install \
     fd-find ripgrep git-delta difftastic
 # difftastic = diff-so-fancy > icdiff > git-delta > git diff
 y -S clang icdiff diff-so-fancy # clang includes clang-format
-# get diff-so-fancy
-git clone https://github.com/so-fancy/diff-so-fancy ~/src/diff-so-fancy
 ```
 
 ## Editors and AI
