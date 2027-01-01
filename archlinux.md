@@ -115,3 +115,180 @@ mount $home /mnt/home
 mkswap /dev/sda2
 swapon /dev/sda2
 ```
+
+## Setup network
+
+Use iwctl to setup wifi
+
+```text
+iwctl
+[iwd] help
+[iwd] device list
+[iwd] station device(wlan0) scan
+[iwd] station device(wlan0) get-networks
+[iwd] station device(wlan0) connect SSID
+```
+
+## Mirrors
+
+use reflector to fix the mirrorlist
+
+```bash
+pacman -S reflector
+reflector --sort rate --protocol https --save /etc/pacman.d/mirrorlist
+```
+
+Or rank mirrors:
+
+```bash
+sudo cp /etc/pacman.d/mirrorlist  /etc/pacman.d/mirrorlist.bkp
+sudo sed -i 's/^#Server/Server/' /etc/pacman.d/mirrorlist.bkp
+sudo bash -c 'rankmirrors -n 6 /etc/pacman.d/mirrorlist.bkp > /etc/pacman.d/mirrorlist'
+```
+
+## Install the base system
+
+```bash
+sudo sed 's/^#TotalD/TotalD/' -i /etc/pacman.conf
+sudo sed 's/^#MAKEFLAGS.*/MAKEFLAGS="-j'$(nproc)'"/' -i /etc/makepkg.conf
+# also PKGEXT='.pkg.tar' to not compress
+pacstrap /mnt base base-devel linux linux-firmware
+# if required : 
+#    pacman -S archlinux-keyring && pacman -Syy
+genfstab -U /mnt >> /mnt/etc/fstab
+arch-chroot /mnt
+```
+
+## Timezone and locale
+
+```bash
+# Set timezone
+ln -sf /usr/share/zoneinfo/Region/City /etc/localtime
+# e.g: ln -sf /usr/share/zoneinfo/Europe/London /etc/localtime
+# e.g: ln -sf /usr/share/zoneinfo/Asia/Kolkata /etc/localtime
+
+# uncomment en_US in locale.gen
+sed -r -i'.bak' 's/#(en_US.*)/\1/' /etc/locale.gen
+locale-gen
+# VVI else special characters wont be reco in vim and tmux
+bash -c 'echo "LANG=en_US.UTF-8" > /etc/locale.conf'
+bash -c 'echo "KEYMAP=us" > /etc/vconsole.conf'
+```
+
+## Root password and NetworkManager
+
+```bash
+passwd  # change root password
+# VVVI : network
+pacman -S networkmanager network-manager-applet dhcpcd
+# install pre-req for NetworkManager
+pacman -S dialog wpa_supplicant ifplugd
+systemctl enable NetworkManager
+systemctl enable wpa_supplicant
+nm-applet
+```
+
+## Encrypted initramfs
+
+for encrypted initramfs:
+
+- <https://wiki.archlinux.org/index.php/Dm-crypt/Device_encryption#Unlocking_the_root_partition_at_boot>
+- <https://wiki.archlinux.org/index.php/Dm-crypt/System_configuration>
+  in section "With a keyfile stored on an external media"
+
+```bash
+vi /etc/mkinitcpio.conf
+```
+
+```bash
+MODULES=(vfat)
+
+HOOKS=(base udev autodetect keyboard keymap consolefont modconf block encrypt lvm2 filesystems fsck)
+```
+
+## Bootloader
+
+use systemd-boot
+
+```bash
+# setup systemd-boot bootloader
+bootctl --path=/boot install
+# make conf file (https://wiki.archlinux.org/index.php/Systemd-boot#Configuration)
+cat <<EOF > /boot/loader/loader.conf
+default  arch.conf
+timeout  4
+console-mode max
+editor   1               # to edit the kernal parameters
+EOF
+# this will help in getting PARTUUID into arch.conf
+# blkid -s PARTUUID -o value $root >> /boot/loader/enrtries/arch.conf
+# https://wiki.archlinux.org/index.php/Dm-crypt/Encrypting_an_entire_system#Configuring_the_boot_loader
+# see section on configuring bootloader
+cat <<EOF > /boot/loader/entries/arch.conf
+title Arch Linux
+linux /vmlinuz-linux
+initrd /initramfs-linux.img
+options cryptdevice=PARTUUID=<device-UUID>:cryptroot cryptkey=/dev/sdb1:vfat:/keys/secretkey root=/dev/mapper/cryptroot
+# for non encrypted
+# options root=LABEL=arch_os rw
+# options root=PARTUUID=xxxx-xxx rw
+EOF
+
+
+# dd bs=512 count=4 if=/dev/random of=/crypto_keyfile.bin
+# chmod 000 /crypto_keyfile.bin
+# chmod 600 /boot/initramfs-linux*
+# cryptsetup luksAddKey /dev/sdX# /crypto_keyfile.bin
+
+edit /etc/crypttab
+
+mkinitcpio -p linux
+
+exit # exit chroot
+umount -R /mnt
+```
+
+AT THIS POINT REBOOT and login to the new os on hard disk
+
+## First boot
+
+```bash
+# change default boot to HARD DISK
+# systemctl reboot
+echo "nameserver 192.168.0.1" >> /etc/resolv.conf
+sed 's/^#TotalD/TotalD/' -i /etc/pacman.conf
+
+# connect to internet
+systemctl start NetworkManager
+nmcli device wifi list
+nmcli device wifi connect $SSID_or_BSSID password $PASSWORD
+
+pacman -Syu
+pacman -S sudo
+
+bash -c 'echo "kernel.sysrq=1" >> /etc/sysctl.d/99-sysctl.conf'
+# echo "rivendell" > /etc/hostname
+hostnamectl set-hostname (rivendell-london) (mirkwood-work-laptop) (thanal-home) (bonjikka-nuc)
+# enable wired-network through netctl if necesary
+cp /etc/netctl/examples/ethernet-dhcp /etc/netctl/ethernet
+sed -i 's/eth0/enp0s3/' /etc/netctl/ethernet
+# edit ethernet link name
+ping google.com
+```
+
+## User creation
+
+<https://github.com/jasonh9/codeetuts/wiki/Creating-users-on-Arch-Linux>
+
+```bash
+visudo
+# uncomment `%wheel ALL=(ALL) ALL` -> Make members of group wheel sudoers
+useradd -m -G wheel -s /bin/bash murali
+# Add user to group `users`
+gpasswd -a murali users
+passwd murali
+ln -s /usr/share/zoneinfo/Reginon/City /etc/localtime
+hwclock --systohc
+# to make pacman and yay work behind proxy
+sudo sh -c 'echo Defaults env_keep += \"http_proxy https_proxy ftp_proxy\" >> /etc/sudoers'
+```
