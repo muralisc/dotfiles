@@ -500,8 +500,8 @@ yay -S --noconfirm bluez iw blueman-git bluez-utils
 
 ```bash
 # i love more beauty ; graphics stuff
-yay -S --noconfirm bumblebee nvidia lib32-mesa-libgl lib32-nvidia-utils bbswitch
-y -S lib32-nvidia-utils nvidia lib32-nvidia-libgl steam
+yay -S --noconfirm lib32-mesa
+y -S steam
 ```
 
 ## Screen
