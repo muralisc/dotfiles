@@ -814,3 +814,164 @@ y -S msmptp
 # accounting
 yay -S --noconfirm ledger
 ```
+
+## Browser
+
+```bash
+# Using chromium for passkeys
+yay -S --noconfirm yajl chromium 
+```
+
+Firefox nays
+
+- firefox do not support easy opening of profiles !!
+- Not easy to search tabs, can be solved with vimium though
+
+Chrome
+
+- Chrome do not support bookmark sync ! - fixed with browser-bookmark.md in obsidian ?
+
+## Documents and notes
+
+```bash
+# i love to learn
+# install zathura for backup, use firefox for normal usage, it even shows comments
+yay -S --noconfirm zathura zathura-pdf-poppler zathura-ps # pdfunite is part of poppler and is used often by me
+yay -S --noconfirm anki
+yay -Ss obsidian noto-fonts-emoji-blob
+yay -S libreoffice-fresh
+xournalpp
+# parse pdf table ; useful for getting tables from
+https://github.com/tabulapdf/tabula
+```
+
+## Images
+
+```bash
+# for the creative me
+yay -S --noconfirm inkscape gimp
+# view images , manipulate image metadata
+y -S sxiv feh qimgv exiftool
+art-rawconverter # port of rawtherapee with exifsupport
+rawtherapee # what is better here: good export settings
+darktable # can export CR3 with metadata, but no good export settings.
+```
+
+### Photomanagement
+
+Tried
+
+- photonix # ( because it lets me keep the folder structure )
+  - browser app is not good, videos are not indexed :(
+- photoprism 
+  - used to keep crashing :( 
+  - but now this is better
+
+current:
+
+- <https://github.com/immich-app/immich> # - sync images to server
+- pigallery2 # for folder acceess, also used by memory script
+  - from https://github.com/pluja/Selfhosted-Google-Photos-Alternative)
+  - https://github.com/bpatrik/pigallery2#11-install-and-run-with-docker-recommended
+  - personal repository: 
+  - https://github.com/muralisc/pigallery2-photos
+
+## Music and video
+
+```bash
+# movies tv songs, mp3 tag
+yay -S --noconfirm mpd mpc ncmpcpp mpv exfalso beets puddletag
+systemctl --user start mpd
+# get mpv script
+curl -o ~/.config/mpv/scripts/delete_file.lua \
+https://raw.githubusercontent.com/zenyd/mpv-scripts/master/delete_file.lua
+# old stuff
+yay -S --noconfirm subliminal # subtitle stuff
+y -S mkvtoolnix # for use with gerbera, mux the srt(subtitle) so that it can be easily shown
+```
+
+### Video editing
+
+```bash
+yay -S --noconfirm kdenlive kdebase-runtime
+# for icons use oxygen theme in kdenlive menu > settings > icon theme
+# CHECKOUT OLIVE video editor
+```
+
+### Screen recording and streaming
+
+```bash
+# screen recorder
+y -Syy simplescreenrecorder
+y -S obs-studio nginx-rtmp-sergey-git
+# Connect camera to linux as web cam
+# https://www.crackedthecode.co/how-to-use-your-dslr-as-a-webcam-in-linux/
+# show keys pressed screen record
+y -S key-mon
+# for key display while editing
+https://github.com/wavexx/screenkey
+```
+
+### Self hosted music
+
+song player - self hosted : https://github.com/basings/selfhosted-music-overview
+
+- ampache <https://github.com/ampache/ampache>
+  - best search
+- airsonic <https://github.com/airsonic-advanced/airsonic-advanced>
+  - Advanced serach avaialable, but no serch for playcount
+- Gonic <https://github.com/sentriz/gonic>
+  - only server 
+  - no web ui
+- Navidrome <https://github.com/navidrome/navidrome>
+  - With LLM: Very good smart playlists
+  - Manually: rudimentary search
+
+iOS clients
+
+- Amperfy
+  - better for creating playlists: allows duplicate songs
+  - remembers previously played songs, so you can go back
+- Aura
+  - no duplicates in playlists
+  - doesn't remember previous songs (can't go back)
+
+Android Client
+
+- Tempus
+
+Google TV Client
+
+- NaviDream
+
+## Downloads
+
+```bash
+#linux commandline dcpp client
+yay -S --noconfirm ncdc
+# torrent search
+https://github.com/baairon/torlink
+```
+
+## Self hosted and other
+
+```bash
+# file browsers
+https://github.com/sigoden/dufs - # useondemand docker
+https://github.com/restic/restic # backup to s3
+https://github.com/opf/openproject-deploy # trac user management is tricy
+    docker-compose -p openproject up -d
+https://github.com/muralisc/personal_metrics.git
+https://github.com/trailofbits/algo
+electrum
+```
+
+# About this file
+
+Converted from the old `bin/archlinux` script (plan from 2026-12-30). Still to do:
+
+- Phase 2: prune likely dead items (netctl, bumblebee, urxvt, synaptics) and
+  compare with what is installed on rivendell
+- Phase 3: maybe the same for bin/macos and bin/android, as their own files
+
+Decided against: separate package lists + a diff script (every app in two places)
