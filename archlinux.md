@@ -4,7 +4,7 @@ Commands to get an arch linux up and running.
 
 Follow top to bottom on a new machine.
 
-# Part 1: Base install
+# 1 Base install
 
 ## 1.1 Backup
 
@@ -455,7 +455,7 @@ prevent suspend when lid is closed
 sudo sed -i 's/#HandleLidSwitch=.*/HandleLidSwitch=ignore/' /etc/systemd/logind.conf
 ```
 
-# Part 2: Apps
+# 2 Apps
 
 ## 2.1 Fonts
 
