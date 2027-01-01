@@ -272,10 +272,6 @@ bash -c 'echo "kernel.sysrq=1" >> /etc/sysctl.d/99-sysctl.conf'
 # echo "rivendell" > /etc/hostname
 hostnamectl set-hostname rivendell-london
 # others: mirkwood-work-laptop, thanal-home, bonjikka-nuc
-# enable wired-network through netctl if necesary
-cp /etc/netctl/examples/ethernet-dhcp /etc/netctl/ethernet
-sed -i 's/eth0/enp0s3/' /etc/netctl/ethernet
-# edit ethernet link name
 ping google.com
 ```
 
@@ -645,10 +641,8 @@ docker run -d --restart="always" -p 61208-61209:61208-61209 -e TZ="${TZ}" -e GLA
 # for crontabs
 yay -S --noconfirm cronie
 sudo systemctl enable cronie
-# setup ntp to sync time
-yay -S ntp
-sudo systemctl enable ntpd
-sudo systemctl start ntpd
+# sync time, uses systemd-timesyncd
+sudo timedatectl set-ntp true
 ```
 
 ## Network and file sharing
