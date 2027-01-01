@@ -360,6 +360,10 @@ pacman -Ss xf86-video | less # and install the direver of g-card
 # startx should work now
 ```
 
+rxvt-unicode is the backup terminal, it works without OpenGL (kitty needs it).
+On the next install, try kitty alone on the base OS first: if it holds up, remove
+rxvt-unicode here and urxvt-perls, urxvt-resize-font-git in "Setup AWESOME WM"
+
 ## Setup yay
 
 ```bash
@@ -429,7 +433,7 @@ systemctl enable sddm.service
 ### Setup AWESOME WM
 
 ```bash
-yay -S vicious rxvt-unicode urxvt-perls urxvt-resize-font-git urxvt-vtwheel --noconfirm
+yay -S vicious urxvt-perls urxvt-resize-font-git --noconfirm
 # i love conveniance: alt-tab, lock , menu
 pushd /tmp
   git clone https://github.com/Boruch-Baum/morc_menu/
@@ -510,7 +514,6 @@ y -S steam
 y -S redshift
 # accessibility when i am sitting faar away
 yay -S --noconfirm xzoom
-y -S rxvt-unicode-truecolor
 ```
 
 ## Keyboard, mouse and touchpad
