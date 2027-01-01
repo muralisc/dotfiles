@@ -352,7 +352,7 @@ INSTALL BASIC XSERVER WITH AWESOME
 ```bash
 sudo pacman --noconfirm -S \
   alsa-utils xorg-server xorg-xinit xorg-apps mesa awesome \
-  xf86-video-vesa xterm kitty rxvt-unicode xsel xclip xf86-input-synaptics xf86-video-intel \
+  xf86-video-vesa xterm kitty rxvt-unicode xsel xclip xf86-video-intel \
   xf86-input-libinput
 
 lspci | grep VGA # to see the graphics driver
@@ -533,26 +533,6 @@ go install -tags portal,x11 github.com/unrud/remote-touchpad@latest
 xkeysnail
 yay -S autokey-gtk
 # m17n Multilingualization
-```
-
-### Enable touch pad clicks
-
-- 1 left clicnk
-- 2 middle click
-- 3 right click
-
-From terminal
-
-```text
-Option "TapButton2" "3"
-Option "TapButton3" "2"
-```
-
-Permanantly, in `/usr/share/X11/xorg.conf.d/*synaptics.conf`
-
-```text
-Option "TapButton2" "3"
-Option "TapButton3" "2"
 ```
 
 ## Desktop
@@ -963,8 +943,6 @@ electrum
 
 Converted from the old `bin/archlinux` script (plan from 2026-12-30). Still to do:
 
-- Phase 2: prune likely dead items (netctl, bumblebee, urxvt, synaptics) and
-  compare with what is installed on rivendell
 - Phase 3: maybe the same for bin/macos and bin/android, as their own files
 
 Decided against: separate package lists + a diff script (every app in two places)
