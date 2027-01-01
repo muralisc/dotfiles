@@ -6,11 +6,11 @@ Follow top to bottom on a new machine.
 
 # Part 1: Base install
 
-## Backup
+## 1.1 Backup
 
 Take backup from settings in stash docker
 
-## Setup install env
+## 1.2 Setup install env
 
 ```bash
 loadkeys us
@@ -18,9 +18,9 @@ loadkeys us
 timedatectl set-ntp true
 ```
 
-## Setup disk
+## 1.3 Setup disk
 
-### Partition by hand
+### 1.3.1 Partition by hand
 
 1. fdisk can handle all parittion tables
 
@@ -49,7 +49,7 @@ timedatectl set-ntp true
 
 3. Or script it with sgdisk, as below.
 
-### Partition with sgdisk: for VMs
+### 1.3.2 Partition with sgdisk: for VMs
 
 ```bash
 sgdisk -o /dev/sda
@@ -60,7 +60,7 @@ sgdisk -t 1:ef00 /dev/sda
 sgdisk -t 2:8300 /dev/sda
 ```
 
-### Partition with sgdisk: for bare metal
+### 1.3.3 Partition with sgdisk: for bare metal
 
 ```bash
 sgdisk -o /dev/sda
@@ -83,7 +83,7 @@ sda3   100G    Linux_filesystem  /
 sda4   rem     Linux_filesystem  /home
 ```
 
-## Encrypt disk
+## 1.4 Encrypt disk
 
 dm-crypt ( cli --> cryptsetup )
 
@@ -97,7 +97,7 @@ cryptsetup open $device_name $dm_name
 # e.g: cryptsetup open /dev/sdc cryptexternal
 ```
 
-## Format and mount
+## 1.5 Format and mount
 
 ```bash
 boot=/dev/sda1
@@ -116,7 +116,7 @@ mkswap /dev/sda2
 swapon /dev/sda2
 ```
 
-## Setup network
+## 1.6 Setup network
 
 Use iwctl to setup wifi
 
@@ -129,7 +129,7 @@ iwctl
 [iwd] station device(wlan0) connect SSID
 ```
 
-## Mirrors
+## 1.7 Mirrors
 
 use reflector to fix the mirrorlist
 
@@ -146,7 +146,7 @@ sudo sed -i 's/^#Server/Server/' /etc/pacman.d/mirrorlist.bkp
 sudo bash -c 'rankmirrors -n 6 /etc/pacman.d/mirrorlist.bkp > /etc/pacman.d/mirrorlist'
 ```
 
-## Install the base system
+## 1.8 Install the base system
 
 ```bash
 sudo sed 's/^#TotalD/TotalD/' -i /etc/pacman.conf
@@ -159,7 +159,7 @@ genfstab -U /mnt >> /mnt/etc/fstab
 arch-chroot /mnt
 ```
 
-## Timezone and locale
+## 1.9 Timezone and locale
 
 ```bash
 # Set timezone
@@ -175,7 +175,7 @@ bash -c 'echo "LANG=en_US.UTF-8" > /etc/locale.conf'
 bash -c 'echo "KEYMAP=us" > /etc/vconsole.conf'
 ```
 
-## Root password and NetworkManager
+## 1.10 Root password and NetworkManager
 
 ```bash
 passwd  # change root password
@@ -188,7 +188,7 @@ systemctl enable wpa_supplicant
 nm-applet
 ```
 
-## Encrypted initramfs
+## 1.11 Encrypted initramfs
 
 for encrypted initramfs:
 
@@ -206,7 +206,7 @@ MODULES=(vfat)
 HOOKS=(base udev autodetect keyboard keymap consolefont modconf block encrypt lvm2 filesystems fsck)
 ```
 
-## Bootloader
+## 1.12 Bootloader
 
 use systemd-boot
 
@@ -252,7 +252,7 @@ umount -R /mnt
 
 AT THIS POINT REBOOT and login to the new os on hard disk
 
-## First boot
+## 1.13 First boot
 
 ```bash
 # change default boot to HARD DISK
@@ -275,7 +275,7 @@ hostnamectl set-hostname rivendell-london
 ping google.com
 ```
 
-## User creation
+## 1.14 User creation
 
 <https://github.com/jasonh9/codeetuts/wiki/Creating-users-on-Arch-Linux>
 
@@ -291,7 +291,7 @@ hwclock --systohc
 sudo sh -c 'echo Defaults env_keep += \"http_proxy https_proxy ftp_proxy\" >> /etc/sudoers'
 ```
 
-## BTRFS
+## 1.15 BTRFS
 
 ```bash
 pacman -S btrfs-progs arch-install-scripts
@@ -334,7 +334,7 @@ btrfs balance start -f -sconvert=single -mconvert=single -dconvert=single <mount
 btrfs device remove <drive> <mount>
 ```
 
-## Basic utilities
+## 1.16 Basic utilities
 
 INSTALL BASIC STUFF TMUX VIM ZSH etc
 
@@ -345,7 +345,7 @@ sudo pacman --noconfirm -S \
   python gvim neovim gnu-free-fonts binutils
 ```
 
-## X server
+## 1.17 X server
 
 INSTALL BASIC XSERVER WITH AWESOME
 
@@ -364,7 +364,7 @@ rxvt-unicode is the backup terminal, it works without OpenGL (kitty needs it).
 On the next install, try kitty alone on the base OS first: if it holds up, remove
 rxvt-unicode here and urxvt-perls, urxvt-resize-font-git in "Setup AWESOME WM"
 
-## Setup yay
+## 1.18 Setup yay
 
 ```bash
 mkdir ~/yay_install && cd ~/yay_install
@@ -375,9 +375,9 @@ sudo pacman -U yay*.pkg.tar.zst --noconfirm
 mkdir ~/data00/src && cd ~/data00/src
 ```
 
-## Window manager
+## 1.19 Window manager
 
-### Option 1 : get all your confing in one shot
+### 1.19.1 Option 1 : get all your confing in one shot
 
 ```bash
 git clone 'https://github.com/muralisc/dotfiles'
@@ -387,7 +387,7 @@ git clone 'https://github.com/muralisc/dotfiles'
 install.sh only fetches zsh plugins for now: to link the config files, uncomment
 `symlink_files` at the bottom of it first
 
-### Option 2: test awesomewm
+### 1.19.2 Option 2: test awesomewm
 
 ```bash
 sudo pacman -S awesome
@@ -397,7 +397,7 @@ startx
 
 check journalctl if errors
 
-### Option 3: bspwm
+### 1.19.3 Option 3: bspwm
 
 ```bash
 yay -S bspwm sxhkd
@@ -415,13 +415,13 @@ once barebones is working,
 
 Check  ~/.bspwm.out  ~/.bspwm.err for issues
 
-### Change virtual terminal
+### 1.19.4 Change virtual terminal
 
 ```bash
 chvt
 ```
 
-### Auto-login
+### 1.19.5 Auto-login
 
 enable auto-login - use sddm
 
@@ -430,7 +430,7 @@ yay -S sddm
 systemctl enable sddm.service
 ```
 
-### Setup AWESOME WM
+### 1.19.6 Setup AWESOME WM
 
 ```bash
 yay -S vicious urxvt-perls urxvt-resize-font-git --noconfirm
@@ -447,7 +447,7 @@ sudo systemctl reboot
 # check awesome working
 ```
 
-## Laptop lid
+## 1.20 Laptop lid
 
 prevent suspend when lid is closed
 
@@ -457,7 +457,7 @@ sudo sed -i 's/#HandleLidSwitch=.*/HandleLidSwitch=ignore/' /etc/systemd/logind.
 
 # Part 2: Apps
 
-## Fonts
+## 2.1 Fonts
 
 Good font is very important
 
@@ -476,7 +476,7 @@ yay -S woff2-font-awesome
 yay -S font-manager
 ```
 
-## Audio
+## 2.2 Audio
 
 just get the audio working !!!
 
@@ -492,7 +492,7 @@ yay -S --noconfirm pa-applet-git # for onscreen vol control ; talks fine to pipe
 yay -S --noconfirm alsa-utils  # for alsamixer
 ```
 
-## Bluetooth and wifi
+## 2.3 Bluetooth and wifi
 
 ```bash
 # bluetooth wifi
@@ -500,7 +500,7 @@ yay -S --noconfirm bluez iw blueman-git bluez-utils
 # use --experimental in bluetooth service
 ```
 
-## Graphics
+## 2.4 Graphics
 
 ```bash
 # i love more beauty ; graphics stuff
@@ -508,7 +508,7 @@ yay -S --noconfirm lib32-mesa
 y -S steam
 ```
 
-## Screen
+## 2.5 Screen
 
 ```bash
 y -S redshift
@@ -516,7 +516,7 @@ y -S redshift
 yay -S --noconfirm xzoom
 ```
 
-## Keyboard, mouse and touchpad
+## 2.6 Keyboard, mouse and touchpad
 
 ```bash
 # i dont like mouse
@@ -535,7 +535,7 @@ yay -S autokey-gtk
 # m17n Multilingualization
 ```
 
-## Desktop
+## 2.7 Desktop
 
 ```bash
 yay -S dunst
@@ -547,7 +547,7 @@ yay -S --noconfirm bibata-cursor-theme numix-icon-theme-git
 yay -S --noconfirm xorg-xprop xorg-xev xorg-xwininfo
 ```
 
-### Awesome menu
+### 2.7.1 Awesome menu
 
 use xdg_menu for archmenu.lua for awesoem wm
 
@@ -556,7 +556,7 @@ use xdg_menu for archmenu.lua for awesoem wm
 xdg_menu --format awesome --root-menu /etc/xdg/menus/arch-applications.menu >~/.config/awesome/archmenu.lua
 ```
 
-### OPENBOX
+### 2.7.2 OPENBOX
 
 ```bash
 y -S xdg-utils-mimeo
@@ -564,9 +564,9 @@ y -S tint2
 y -S dockbarx
 ```
 
-## Disks and USB
+## 2.8 Disks and USB
 
-### Disk usage
+### 2.8.1 Disk usage
 
 DISK DATA ANALYSERS - nnn, ncdu(backup)
 
@@ -582,14 +582,14 @@ y -S dua-cli # -- command line fize size analyse
 rmlint # remove duplicate files
 ```
 
-### Disk health
+### 2.8.2 Disk health
 
 ```bash
 # smartmontools
 sudo smartctl -a /dev/sda  # disk tools
 ```
 
-### USB, phone and boot
+### 2.8.3 USB, phone and boot
 
 ```bash
 # usb device automount using ( devmon )
@@ -602,7 +602,7 @@ yay -S --noconfirm jmtpfs
 yay -S --noconfirm efibootmgr
 ```
 
-## Monitoring
+## 2.9 Monitoring
 
 ```bash
 # System Metrics monitors
@@ -618,7 +618,7 @@ yay -S lnav
 docker run -d --restart="always" -p 61208-61209:61208-61209 -e TZ="${TZ}" -e GLANCES_OPT="-w" -v /var/run/docker.sock:/var/run/docker.sock:ro -v /run/user/1000/podman/podman.sock:/run/user/1000/podman/podman.sock:ro --pid host nicolargo/glances:latest-full
 ```
 
-## Cron and time sync
+## 2.10 Cron and time sync
 
 ```bash
 # for crontabs
@@ -628,7 +628,7 @@ sudo systemctl enable cronie
 sudo timedatectl set-ntp true
 ```
 
-## Network and file sharing
+## 2.11 Network and file sharing
 
 ```bash
 # Use ufw for main desktop as it cannot connect to 5G!
@@ -645,7 +645,7 @@ systemctl enable smb.service
 systemctl start smb.service
 ```
 
-## Command line basics
+## 2.12 Command line basics
 
 ```bash
 # most basic stuff
@@ -664,7 +664,7 @@ y -S grc
 
 see cheat sheets for more commands
 
-## Shell
+## 2.13 Shell
 
 ```bash
 # get
@@ -672,7 +672,7 @@ git clone https://github.com/akinomyoga/ble.sh ~/src/ble.sh
 git clone https://github.com/zsh-users/zsh-autosuggestions
 ```
 
-### Directory jumping
+### 2.13.1 Directory jumping
 
 ```bash
 y -S --noconfirm zoxide # alternatives (see below): 
@@ -686,7 +686,7 @@ y -S --noconfirm zoxide # alternatives (see below):
 - rupa/z(15.9k)
 - marlonrichert/zsh-autocomplete(4.5k)
 
-## File managers
+## 2.14 File managers
 
 ```bash
 # Filemanagers - RANGER and nnn , neovim(oil.nvim)
@@ -704,7 +704,7 @@ go install github.com/doronbehar/pistol/cmd/pistol@latest
 yay -S chafa # pistol-git
 ```
 
-## Languages
+## 2.15 Languages
 
 ```bash
 # Install lang support
@@ -716,7 +716,7 @@ yay -S --noconfirm jre8-openjdk
 curl https://sh.rustup.rs -sSf | sh
 ```
 
-## Git and diff
+## 2.16 Git and diff
 
 ```bash
 # for terminal git and git-gui, use tig(and not magit), it supports good diffs, also Gittyup and gitfiend
@@ -730,7 +730,7 @@ cargo install \
 y -S clang icdiff diff-so-fancy # clang includes clang-format
 ```
 
-## Editors and AI
+## 2.17 Editors and AI
 
 ```bash
 yay -S --noconfirm \
@@ -745,7 +745,7 @@ Model favorites
 - openrouter/deepseek/deepseek-v4.1-flash-1214 (favorite)
 - openrouter/qwen/qwen4-35b-a3b (favorite)
 
-## Security
+## 2.18 Security
 
 - <https://2buntu.com/articles/1503/pgp-and-ssh-keys-generate-export-backup-and-restore>
 - <http://www.integralist.co.uk/posts/security-basics.html>
@@ -759,7 +759,7 @@ yay -S --noconfirm browserpass browserpass-firefox
 yay -S libsecret seahorse
 ```
 
-### Restore gpg keys and pass
+### 2.18.1 Restore gpg keys and pass
 
 ```bash
 # get the gpg file from location
@@ -777,7 +777,7 @@ git clone https://bitbucket.org/muralisc/$REPONAME
 mv $REPONAME .password-store
 ```
 
-## Mail and accounting
+## 2.19 Mail and accounting
 
 ```bash
 # email clients
@@ -788,7 +788,7 @@ y -S msmtp
 yay -S --noconfirm ledger
 ```
 
-## Browser
+## 2.20 Browser
 
 ```bash
 # Using chromium for passkeys
@@ -804,7 +804,7 @@ Chrome
 
 - Chrome do not support bookmark sync ! - fixed with browser-bookmark.md in obsidian ?
 
-## Documents and notes
+## 2.21 Documents and notes
 
 ```bash
 # i love to learn
@@ -818,7 +818,7 @@ xournalpp
 https://github.com/tabulapdf/tabula
 ```
 
-## Images
+## 2.22 Images
 
 ```bash
 # for the creative me
@@ -830,7 +830,7 @@ rawtherapee # what is better here: good export settings
 darktable # can export CR3 with metadata, but no good export settings.
 ```
 
-### Photomanagement
+### 2.22.1 Photomanagement
 
 Tried
 
@@ -849,7 +849,7 @@ current:
   - personal repository: 
   - https://github.com/muralisc/pigallery2-photos
 
-## Music and video
+## 2.23 Music and video
 
 ```bash
 # movies tv songs, mp3 tag
@@ -863,7 +863,7 @@ yay -S --noconfirm subliminal # subtitle stuff
 y -S mkvtoolnix-cli # for use with gerbera, mux the srt(subtitle) so that it can be easily shown
 ```
 
-### Video editing
+### 2.23.1 Video editing
 
 ```bash
 yay -S --noconfirm kdenlive
@@ -871,7 +871,7 @@ yay -S --noconfirm kdenlive
 # CHECKOUT OLIVE video editor
 ```
 
-### Screen recording and streaming
+### 2.23.2 Screen recording and streaming
 
 ```bash
 # screen recorder
@@ -885,7 +885,7 @@ y -S key-mon
 https://github.com/wavexx/screenkey
 ```
 
-### Self hosted music
+### 2.23.3 Self hosted music
 
 song player - self hosted : https://github.com/basings/selfhosted-music-overview
 
@@ -917,7 +917,7 @@ Google TV Client
 
 - NaviDream
 
-## Downloads
+## 2.24 Downloads
 
 ```bash
 #linux commandline dcpp client
@@ -926,7 +926,7 @@ yay -S --noconfirm ncdc
 https://github.com/baairon/torlink
 ```
 
-## Self hosted and other
+## 2.25 Self hosted and other
 
 ```bash
 # file browsers
