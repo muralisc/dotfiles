@@ -56,8 +56,8 @@ sgdisk -o /dev/sda
 sgdisk -n 0:0:+512M /dev/sda # /boot partition
 sgdisk -n 0:0:0     /dev/sda # /home partition
 sgdisk -L
-sgdisk -t 1:ef00
-sgdisk -t 2:8300
+sgdisk -t 1:ef00 /dev/sda
+sgdisk -t 2:8300 /dev/sda
 ```
 
 ### Partition with sgdisk: for bare metal
@@ -70,7 +70,7 @@ sgdisk -n 0:0:+100G /dev/sda  # / (root) partition (50GB looks very fine here)
 sgdisk -n 0:0:0     /dev/sda  # /home partition remaining space (make sure atleast 50GB)
 sgdisk -L
 sgdisk -t 1:ef00 /dev/sda
-sgdisk -t 2:8200 /dev/sda
+sgdisk -t 2:8200 /dev/sda     # only if partition 2 is swap
 sgdisk -p /dev/sda            # print partition table
 ```
 
@@ -221,7 +221,9 @@ console-mode max
 editor   1               # to edit the kernal parameters
 EOF
 # this will help in getting PARTUUID into arch.conf
-# blkid -s PARTUUID -o value $root >> /boot/loader/enrtries/arch.conf
+# blkid -s PARTUUID -o value $root >> /boot/loader/entries/arch.conf
+# run it after creating arch.conf below, then move the value into <device-UUID>
+# if encrypted, use the partition itself (e.g. /dev/sda3), not /dev/mapper/cryptroot
 # https://wiki.archlinux.org/index.php/Dm-crypt/Encrypting_an_entire_system#Configuring_the_boot_loader
 # see section on configuring bootloader
 cat <<EOF > /boot/loader/entries/arch.conf
@@ -268,7 +270,8 @@ pacman -S sudo
 
 bash -c 'echo "kernel.sysrq=1" >> /etc/sysctl.d/99-sysctl.conf'
 # echo "rivendell" > /etc/hostname
-hostnamectl set-hostname (rivendell-london) (mirkwood-work-laptop) (thanal-home) (bonjikka-nuc)
+hostnamectl set-hostname rivendell-london
+# others: mirkwood-work-laptop, thanal-home, bonjikka-nuc
 # enable wired-network through netctl if necesary
 cp /etc/netctl/examples/ethernet-dhcp /etc/netctl/ethernet
 sed -i 's/eth0/enp0s3/' /etc/netctl/ethernet
@@ -381,6 +384,9 @@ mkdir ~/data00/src && cd ~/data00/src
 git clone 'https://github.com/muralisc/dotfiles'
 ./dotfiles/install.sh
 ```
+
+install.sh only fetches zsh plugins for now: to link the config files, uncomment
+`symlink_files` at the bottom of it first
 
 ### Option 2: test awesomewm
 
