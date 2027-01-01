@@ -669,3 +669,148 @@ yay -S --noconfirm samba
 systemctl enable smb.service
 systemctl start smb.service
 ```
+
+## Command line basics
+
+```bash
+# most basic stuff
+# unrar is very helpful exp in coverting .cbr to .jpg
+yay -S --noconfirm \
+  sed rsync tar gzip unrar gawk \
+  gcc gdb gnuplot grep groff openssh unzip
+systemctl enable sshd.service
+
+# For easy file renaming
+yay -S --noconfirm perl-rename vimv nomino # See other renamers in https://github.com/yaa110/nomino/wiki/Benchmark
+y -S dateutils # for datediff
+# generic colorizer
+y -S grc
+```
+
+see cheat sheets for more commands
+
+## Shell
+
+```bash
+# get
+git clone https://github.com/akinomyoga/ble.sh ~/src/ble.sh
+git clone https://github.com/zsh-users/zsh-autosuggestions
+```
+
+### Directory jumping
+
+```bash
+y -S --noconfirm zoxide # alternatives (see below): 
+```
+
+`<tool>(stars)`
+
+- clvv/fasd (archived) (adv: fasd offers word completion!!!)
+- wting/autojump(15.8k), 
+- ajeetdsouza/zoxide(13.3k) -> 40k now
+- rupa/z(15.9k)
+- marlonrichert/zsh-autocomplete(4.5k)
+
+## File managers
+
+```bash
+# Filemanagers - RANGER and nnn , neovim(oil.nvim)
+yay -S --noconfirm \
+	ranger-git w3m ffmpeg ffmpegthumbnailer \
+        imagemagick mediainfo ueberzug #(https://github.com/jstkdng/ueberzugpp)
+
+# A filemanager
+yay -S --noconfirm thunar #didnt like pcmanfm
+yay -S --noconfirm tumbler # thunar thumbnail service
+
+# preview files using fzf (even images in ssh)
+# $ fzf --header 'E to edit' --preview='pistol {}' --bind 'E:execute(vi {})'
+go install github.com/doronbehar/pistol/cmd/pistol@latest
+yay -S chafa # pistol-git
+```
+
+## Languages
+
+```bash
+# Install lang support
+yay -S --noconfirm nodejs go
+# i have java ; but we need it anyway :(
+yay -S --noconfirm jre8-openjdk
+
+# install RUST
+curl https://sh.rustup.rs -sSf | sh
+```
+
+## Git and diff
+
+```bash
+# for terminal git and git-gui, use tig(and not magit), it supports good diffs, also Gittyup and gitfiend
+yay -S --noconfirm tk
+# git ui -> FredrikNoren/ungit
+sudo npm install -g ungit
+
+cargo install \
+    fd-find rip-grep git-delta difftastic
+# difftastic = diff-so-fancy > icdiff > git-delta > git diff
+y -S clang-format icdiff diff-so-fancy
+# get diff-so-fancy
+git clone https://github.com/so-fancy/diff-so-fancy ~/src/diff-so-fancy
+```
+
+## Editors and AI
+
+```bash
+yay -S --noconfirm \
+        code # visual studio code for Claude.ai integration
+
+# Markdown preview
+npm install -g vmd
+```
+
+Model favorites
+
+- openrouter/deepseek/deepseek-v4.1-flash-1214 (favorite)
+- openrouter/qwen/qwen4-35b-a3b (favorite)
+
+## Security
+
+- <https://2buntu.com/articles/1503/pgp-and-ssh-keys-generate-export-backup-and-restore>
+- <http://www.integralist.co.uk/posts/security-basics.html>
+- <https://alexcabal.com/creating-the-perfect-gpg-keypair>
+
+```bash
+yay -S --noconfirm gnupg pass
+# extenstion for firefox
+yay -S --noconfirm browserpass browserpass-firefox
+# store system secrets
+yay -S libsecret seahorse
+```
+
+### Restore gpg keys and pass
+
+```bash
+# get the gpg file from location
+# check pass in mobile for the password
+gpg --decrypt file.gpg > file.tar
+# Bad session key error is due to wrong password
+tar xf $filename_tar
+
+gpg --list-keys # see theLinuxCommand line for details
+gpg --edit-key $key_id # then trust and quit
+
+# for pass
+REPONAME=""
+git clone https://bitbucket.org/muralisc/$REPONAME
+mv $REPONAME .password-store
+```
+
+## Mail and accounting
+
+```bash
+# email clients
+yay -S neomutt
+# i need to send mail notifications  for my projects
+y -S msmptp
+# accounting
+yay -S --noconfirm ledger
+```
